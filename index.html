@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portofolio — Aquamarine & Bunga</title>
+  <style>
+    :root{
+      --bg: #7dd3c9; /* aquamarine-ish */
+      --card: rgba(255,255,255,0.85);
+      --accent: #056d6b;
+      --muted: rgba(0,0,0,0.6);
+      --glass: rgba(255,255,255,0.18);
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing: border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      min-height:100%;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,255,255,0.15), transparent),
+                  linear-gradient(180deg, var(--bg) 0%, #60c7b9 100%);
+      color:#023; 
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:40px 20px;
+    }
+
+    /* floral decor (SVG shapes) */
+    .flower{
+      position:fixed; pointer-events:none; z-index:0; opacity:0.95; transform-origin:center;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12));
+    }
+    .flower.float{ animation:float 6s ease-in-out infinite; }
+    .flower.small{ width:120px; }
+    .flower.medium{ width:200px; }
+    .flower.large{ width:320px; }
+    @keyframes float{
+      0%{ transform: translateY(0) rotate(-2deg); }
+      50%{ transform: translateY(-10px) rotate(2deg); }
+      100%{ transform: translateY(0) rotate(-2deg); }
+    }
+
+    /* container */
+    .wrap{
+      max-width:1100px; margin:0 auto; position:relative; z-index:2;
+      background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
+      border-radius:18px; padding:36px; box-shadow:0 10px 30px rgba(2,45,45,0.12);
+      backdrop-filter: blur(6px);
+    }
+
+    header{display:flex; align-items:center; justify-content:space-between; gap:20px}
+    .logo{display:flex; align-items:center; gap:12px}
+    .logo .mark{width:48px; height:48px; border-radius:12px; background:var(--card); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--accent)}
+    nav a{margin-left:18px; color:var(--muted); text-decoration:none; font-weight:600}
+    nav a:hover{color:var(--accent)}
+
+    .hero{display:flex; gap:28px; align-items:center; padding:28px 0}
+    .hero .left{flex:1}
+    h1{margin:0; font-size:32px; color:#01363a}
+    p.lead{margin-top:12px; color:var(--muted); line-height:1.6}
+
+    .btn{display:inline-block; padding:10px 16px; border-radius:10px; text-decoration:none; font-weight:700}
+    .btn-primary{background:var(--accent); color:white}
+    .btn-ghost{background:transparent; border:1px solid rgba(1,45,45,0.08); color:var(--accent)}
+
+    /* cards */
+    .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    .card{background:var(--card); padding:18px; border-radius:12px; box-shadow:0 6px 16px rgba(2,45,45,0.06)}
+    .card h3{margin:0 0 8px}
+    .muted{color:var(--muted); font-size:14px}
+
+    footer{margin-top:22px; display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:14px}
+
+    /* responsive */
+    @media (max-width:900px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+      h1{font-size:28px}
+    }
+    @media (max-width:600px){
+      .wrap{padding:20px}
+      .grid{grid-template-columns:1fr}
+      header{flex-direction:column; align-items:flex-start}
+      nav{margin-top:8px}
+    }
+
+    /* small flourish under section titles */
+    .accent-line{width:64px; height:6px; border-radius:6px; background:linear-gradient(90deg, rgba(5,109,107,0.9), rgba(125,211,201,0.9)); margin-top:8px}
+  </style>
+</head>
+<body>
+  <!-- floral SVGs placed as decorative layers -->
+  <svg class="flower large float" style="left:-40px; top:-30px; transform:rotate(-8deg)" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="g1" x1="0" x2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity="0.95"/>
+        <stop offset="1" stop-color="#ffd1e6" stop-opacity="0.9"/>
+      </linearGradient>
+    </defs>
+    <g>
+      <circle cx="100" cy="100" r="64" fill="#fff8" />
+      <path d="M100 30 C120 60,170 60,140 100 C170 140,120 140,100 170 C80 140,30 140,60 100 C30 60,80 60,100 30 Z" fill="#ffdde6" opacity="0.95" />
+      <circle cx="100" cy="100" r="28" fill="#ff9ec9" />
+    </g>
+  </svg>
+
+  <svg class="flower medium float" style="right:-40px; bottom:-40px; transform:rotate(10deg)" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g>
+      <path d="M100 10 C130 35,170 60,150 100 C170 140,130 165,100 190 C70 165,30 140,50 100 C30 60,70 35,100 10 Z" fill="#ffe8d6" />
+      <circle cx="100" cy="100" r="30" fill="#ffd7a8" />
+    </g>
+  </svg>
+
+  <svg class="flower small float" style="right:20px; top:40px; transform:rotate(-4deg)" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <g>
+      <path d="M60 10 C75 28,95 40,80 60 C95 80,75 92,60 110 C45 92,25 80,40 60 C25 40,45 28,60 10 Z" fill="#dff7f2" />
+      <circle cx="60" cy="60" r="18" fill="#9fe4d9" />
+    </g>
+  </svg>
+
+  <main class="wrap">
+    <header>
+      <div class="logo">
+        <div class="mark">FN</div>
+        <div>
+          <div style="font-weight:800">FADILATUL NAYARA</div>
+          <div class="muted" style="font-size:13px">Love • Laugh • Lunch</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="left">
+        <h1>Hallo saya Fadilatul Nayara, and this is my short story.</h1>
+        <p class="lead">Saya adalah mahasiswa S1-ILMU KOMPUTER di Universitas Negeri Medan, PSIK 25D.</p>
+        <div style="margin-top:14px">
+          <a class="btn btn-primary" href="#experience">Lihat Pengalaman</a>
+          <a class="btn btn-ghost" href="#contact" style="margin-left:10px">Hubungi</a>
+        </div>
+      </div>
+      <div class="right" style="width:300px;">
+        <div style="background:var(--glass); padding:18px; border-radius:12px; text-align:center">
+          <img src="lala.jpg" width='120' height='120'><rect rx='18' width='120' height='120' fill='%23ffffff33'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' fill='%23013536' font-size='20'>
+          <div style="font-weight:700">FADILATUL NAYARA</div>
+          <div class="muted">DIRIKU</div>
+        </div>
+      </div>
+    </section>
+    <section id="about">
+      <h2 style="margin:0">Tentang Saya</h2>
+      <div class="accent-line"></div>
+      <p class="muted" style="margin-top:10px">Saya berasal dari Tanjung pura,Langkat. Umur saya 18 tahun. Asal sekolah saya MAN 2 LANGKAT. Tinggi badan saya 150cm. Saya menyukai tantangan seperti game online dan olahraga kardiovaskular hihi walaupun saya belum pernah melakukannya, tapi saya benar-benar ingin melakukan nya nanti. Saya juga menyukai hal-hal yang segar dan manis seperti buah dan senyumannya..oOKE LANJUT YANG SERIUS </p>
+    </section>
+
+    <section id="experience" style="margin-top:20px">
+      <h2 style="margin:0">Beberapa Pengalaman</h2>
+      <div class="accent-line"></div>
+      <div style="height:18px"></div>
+      <div class="grid">
+        <article class="card">
+          <h3>Menari</h3>
+          <div class="muted">Lomba tari</div>
+          <p class="muted" style="margin-top:10px">Saya pernah mengikuti lomba menari daerah membawakan tari zapin melayu dan meraih juara 1 tingkat sekolah. Selain itu, saya juga sering di undang untuk nari di acara pernikahan bersama rekan saya</p>
+        </article>
+        <article class="card">
+          <h3>Bidang Pendidikan</h3>
+          <div class="muted">Mewakili sekolah</div>
+          <p class="muted" style="margin-top:10px">Waktu saya SD, saya sering mewakili sekolah dalam lomba cerdas cermat antar sekolah namun belum pernah mendapat juara al hasil cuma dapet sertifikat bersyukurr.. </p>
+        </article>
+        <article class="card">
+          <h3>MLBB</h3>
+          <div class="muted">Turnamen</div>
+          <p class="muted" style="margin-top:10px">Saya dan teman-teman saya pernah mengikuti turnamen mlbb di salah satu event sekolah, saya memegang role mage dan exp cadangan, dan kami mendapat juara 3 karena blunder di menit terakhir</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:20px">
+      <h2 style="margin:0">Kontak</h2>
+      <div class="accent-line"></div>
+      <div style="height:12px"></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:220px" class="card">
+          <strong>Email</strong>
+          <div class="muted" style="margin-top:6px">fadlanyra882@gmail.com</div>
+        </div>
+        <div style="flex:1;min-width:220px" class="card">
+          <strong>Instagram</strong>
+          <div class="muted" style="margin-top:6px">@iam_fadla</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© "FADILATUL NAYARA" • Semua hak dilindungi</div>
+      <div class="muted">Didesain dengan bunga & aquamarine ✿</div>
+    </footer>
+  </main>
+</body>
+</html>
